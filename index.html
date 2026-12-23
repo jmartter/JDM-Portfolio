@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#020203">
+  <meta name="theme-color" content="#040507">
   <meta name="description" content="José Daniel Martín, ingeniero informático en Madrid. Proyectos de datos e inteligencia artificial, desde la recuperación de datos en AWS hasta la recomendación musical con PyTorch.">
   <title>José Daniel Martín · Data &amp; AI</title>
   <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
@@ -14,53 +14,54 @@
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="top">
-    <div class="wrap bar">
-      <a href="#inicio" class="brand" aria-label="José Daniel Martín, inicio">JDM<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" hidden>
-        <svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg>
-      </button>
-      <nav id="menu" aria-label="Navegación principal">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#trayectoria">Trayectoria</a>
-        <a href="#tecnologias">Tecnologías</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+  <header class="mast wrap">
+    <a class="monogram" href="#inicio" aria-label="José Daniel Martín, inicio">JDM<span></span></a>
+    <span class="place">Madrid, España</span>
+    <div class="networks">
+      <a class="network" href="https://github.com/jmartter" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon mark" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="network" href="https://www.linkedin.com/in/jose-mart%C3%ADn-098ab538b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon mark" aria-hidden="true"><use href="#linkedin"/></svg><span>LinkedIn</span><svg class="icon external" aria-hidden="true"><use href="#external"/></svg></a>
     </div>
+    <button class="download" type="button" aria-label="Descargar CV" aria-expanded="false" aria-controls="notice"><span>Descargar CV</span><span class="cv-short">CV</span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></button>
+    <span id="notice" role="status" hidden>El CV aún no está disponible para descargar.</span>
   </header>
-
-  <main class="wrap" id="contenido">
-    <!-- PORTADA -->
-    <section class="hero" aria-labelledby="nombre">
-      <div class="intro">
-        <p class="role">Data &amp; AI <span class="place">Madrid, España</span></p>
-        <h1 id="nombre">José Daniel <span class="apellido">Martín<span aria-hidden="true">.</span></span></h1>
-        <p class="bio">Soy ingeniero informático. He automatizado la carga de datos en AWS y creado un recomendador musical con PyTorch.</p>
-        <div class="hero-links">
-          <a class="button primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="social" href="https://github.com/jmartter" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-            <svg class="icon mark" aria-hidden="true"><use href="#github"/></svg>
-          </a>
-          <a class="social" href="https://www.linkedin.com/in/jose-mart%C3%ADn-098ab538b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-            <svg class="icon mark" aria-hidden="true"><use href="#linkedin"/></svg>
-          </a>
-        </div>
+  <main id="contenido" class="wrap">
+    <section class="landing" aria-labelledby="nombre">
+      <canvas id="rays" aria-hidden="true"></canvas>
+      <div class="identity">
+        <p class="role">Data &amp; AI</p>
+        <h1 id="nombre">José Daniel <span class="last">Martín<span id="seed" aria-hidden="true"></span></span></h1>
       </div>
-      <div class="art">
-        <canvas id="flujo" role="img" width="640" height="360"
-          aria-label="Los puntos dispersos siguen diez recorridos hasta formar una tabla. Al pasar el ratón o tocarla se ilumina una fila."></canvas>
+      <div class="overview">
+        <p>Ingeniero informático con experiencia en<br class="desktop"> integración de datos y aprendizaje automático.</p>
+        <p class="studies">Máster en Big Data en curso<span>Universidad Europea</span></p>
       </div>
-    </section>
-
-    <!-- SOBRE MÍ -->
-    <section class="section split" id="sobre-mi" aria-labelledby="perfil">
-      <h2 id="perfil">Sobre mí<span>.</span></h2>
-      <div class="story">
-        <h3>Me gusta poner a prueba lo que construyo.</h3>
-        <p>En un proyecto con AWS simulé la pérdida de un año de datos de taxis de Nueva York. Quería saber cuánto tardaría en recuperarlos desde otra región.</p>
-        <p>En SEIDOR trabajé en integraciones SAP. Ahora quiero seguir aprendiendo a diseñar sistemas de datos fiables en la nube y a construir modelos de IA que resuelvan problemas concretos.</p>
-      </div>
+      <nav class="branches" aria-label="Navegación principal">
+        <a href="#proyectos" class="path-link active">
+          <span class="number" aria-hidden="true">01</span>
+          <span class="label">Proyectos</span>
+          <span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+        </a>
+        <a href="#trayectoria" class="path-link">
+          <span class="number" aria-hidden="true">02</span>
+          <span class="label">Trayectoria</span>
+          <span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+        </a>
+        <a href="#tecnologias" class="path-link">
+          <span class="number" aria-hidden="true">03</span>
+          <span class="label">Tecnologías</span>
+          <span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+        </a>
+        <a href="#sobre-mi" class="path-link">
+          <span class="number" aria-hidden="true">04</span>
+          <span class="label">Sobre mí</span>
+          <span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+        </a>
+        <a href="#contacto" class="path-link">
+          <span class="number" aria-hidden="true">05</span>
+          <span class="label">Contacto</span>
+          <span class="arrow"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
+        </a>
+      </nav>
     </section>
 
     <!-- PROYECTOS. Cada bloque article es una tarjeta independiente. -->
@@ -234,6 +235,16 @@
       </div>
     </section>
 
+    <!-- SOBRE MÍ -->
+    <section class="section split" id="sobre-mi" aria-labelledby="perfil">
+      <h2 id="perfil">Sobre mí<span>.</span></h2>
+      <div class="story">
+        <h3>Me gusta poner a prueba lo que construyo.</h3>
+        <p>En un proyecto con AWS simulé la pérdida de un año de datos de taxis de Nueva York. Quería saber cuánto tardaría en recuperarlos desde otra región.</p>
+        <p>En SEIDOR trabajé en integraciones SAP. Ahora quiero seguir aprendiendo a diseñar sistemas de datos fiables en la nube y a construir modelos de IA que resuelvan problemas concretos.</p>
+      </div>
+    </section>
+
     <!-- CONTACTO. Solo perfiles profesionales. -->
     <section class="section split" id="contacto" aria-labelledby="contactar">
       <h2 id="contactar">Contacto<span>.</span></h2>
@@ -256,13 +267,9 @@
   <!-- Iconos integrados para que también funcionen al abrir el archivo sin servidor. -->
   <svg aria-hidden="true" focusable="false" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
-    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="job" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
     <symbol id="degree" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
     <symbol id="code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
