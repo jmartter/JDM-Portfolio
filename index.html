@@ -3,56 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#020203">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="José Daniel Martín, ingeniero informático en Madrid. Proyectos de datos e inteligencia artificial, desde la recuperación de datos en AWS hasta la recomendación musical con PyTorch.">
   <title>José Daniel Martín · Data &amp; AI</title>
   <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/estilos.css">
-  <script defer src="assets/js/menu.js"></script>
-  <script defer src="assets/js/flujo.js"></script>
+  <script defer src="assets/js/cubos.js"></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="top">
-    <div class="wrap bar">
-      <a href="#inicio" class="brand" aria-label="José Daniel Martín, inicio">JDM<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" hidden>
-        <svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg>
-      </button>
-      <nav id="menu" aria-label="Navegación principal">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#trayectoria">Trayectoria</a>
-        <a href="#tecnologias">Tecnologías</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
+  <header class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio" aria-current="page">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="intro">
+      <p class="tag">DATA &amp; AI <span>Madrid, España</span></p>
+      <h1>
+        <span>José Daniel Martín</span>
+        <svg viewBox="0 0 412 122" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="11.6">
+            <path d="M78 2v75c0 25-14.5 38.5-37.3 38.5C22.5 115.5 10 105 6.5 89"/>
+            <path d="M112 7.8h39c32 0 56.9 21.3 56.9 52.7S183 113.1 151 113.1h-39Z"/>
+            <path d="M236 119V8h2.5L292 83h1l53.5-75h2.5v111"/>
+          </g>
+          <rect x="373" y="92" width="27" height="27" rx="6" fill="var(--accent)"/>
+        </svg>
+      </h1>
+      <p class="degree">Ingeniero Informático <i aria-hidden="true"></i> Máster en Big Data</p>
+      <div class="actions">
+        <a class="projects-cta" href="#proyectos">Ver proyectos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m-13 0h13V6"/></svg></a>
+        <i aria-hidden="true"></i>
+        <a class="profile" href="https://github.com/jmartter" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg aria-hidden="true"><use href="#github"/></svg>
+        </a>
+        <a class="profile" href="https://www.linkedin.com/in/jose-mart%C3%ADn-098ab538b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg aria-hidden="true"><use href="#linkedin"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="wrap" id="contenido">
-    <!-- PORTADA -->
-    <section class="hero" aria-labelledby="nombre">
-      <div class="intro">
-        <p class="role">Data &amp; AI <span class="place">Madrid, España</span></p>
-        <h1 id="nombre">José Daniel <span class="apellido">Martín<span aria-hidden="true">.</span></span></h1>
-        <p class="bio">Soy ingeniero informático. He automatizado la carga de datos en AWS y creado un recomendador musical con PyTorch.</p>
-        <div class="hero-links">
-          <a class="button primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="social" href="https://github.com/jmartter" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-            <svg class="icon mark" aria-hidden="true"><use href="#github"/></svg>
-          </a>
-          <a class="social" href="https://www.linkedin.com/in/jose-mart%C3%ADn-098ab538b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-            <svg class="icon mark" aria-hidden="true"><use href="#linkedin"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="art">
-        <canvas id="flujo" role="img" width="640" height="360"
-          aria-label="Los puntos dispersos siguen diez recorridos hasta formar una tabla. Al pasar el ratón o tocarla se ilumina una fila."></canvas>
-      </div>
-    </section>
-
     <!-- SOBRE MÍ -->
     <section class="section split" id="sobre-mi" aria-labelledby="perfil">
       <h2 id="perfil">Sobre mí<span>.</span></h2>
@@ -256,9 +253,6 @@
   <!-- Iconos integrados para que también funcionen al abrir el archivo sin servidor. -->
   <svg aria-hidden="true" focusable="false" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
-    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
