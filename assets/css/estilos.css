@@ -27,6 +27,7 @@
   --secondary: #adb2bc;
   --line: #343539;
   --space: clamp(72px, 7.3vw, 122px);
+  --nav-height: clamp(58px, 5.7vw, 132px);
   font-family: Inter, system-ui, sans-serif;
   background: var(--bg);
   color: var(--white);
@@ -42,6 +43,7 @@ a, button { -webkit-tap-highlight-color: transparent; transition: background .2s
 [hidden] { display: none !important; }
 ::selection { color: #0a1119; background: var(--accent); }
 .wrap { width: min(89%, 1320px); margin-inline: auto; }
+main .section, main :focus-visible { scroll-margin-top: var(--nav-height); }
 h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
 h2 { font-family: Manrope, sans-serif; font-weight: 500; }
 h2 { font-size: clamp(34px, 3.47vw, 52px); letter-spacing: -.048em; }
@@ -83,21 +85,25 @@ h2 span { color: var(--accent); }
 
 .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px clamp(17px, 1.8vw, 27px); margin-top: clamp(24px, 2.15vw, 34px); }
 
-/* Cabecera y portada */
-.hero {
+/* La navegación se queda a la vista al pasar de una pantalla a otra. */
+nav, .hero, .about {
   --accent: #ff9000;
   --u: min(1vw, 2.1svh);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: 100vh;
-  height: 100svh;
-  min-height: 365px;
   background: #000;
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-synthesis: none;
   line-height: normal;
   letter-spacing: normal;
+}
+.hero, .about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 365px;
 }
 #field, .shade { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -2; }
 .shade {
@@ -108,14 +114,17 @@ h2 span { color: var(--accent); }
     linear-gradient(180deg, #000 7%, transparent 37%),
     linear-gradient(110deg, #000c 2%, transparent 54%, transparent 82%, #0005 100%);
 }
-.hero a:focus-visible { outline-offset: 6px; }
+nav a:focus-visible, .hero a:focus-visible { outline-offset: 6px; }
 nav {
-  position: relative;
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: var(--nav-height);
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
   gap: calc(4.46 * var(--u));
-  padding: clamp(16px, calc(1.7 * var(--u)), 46px) 4% 0;
+  padding: clamp(16px, calc(1.7 * var(--u)), 46px) 6.15% 0;
   font-size: clamp(14px, calc(1.365 * var(--u)), 32px);
   line-height: 1.35;
   font-weight: 375;
@@ -125,8 +134,8 @@ nav::after {
   content: "";
   position: absolute;
   left: 6.15%;
-  right: 4%;
-  bottom: calc(-1 * clamp(14px, 1.28vw, 26px));
+  right: 6.15%;
+  bottom: 0;
   height: 1px;
   background: #28282b;
   pointer-events: none;
@@ -142,8 +151,10 @@ nav a::after, .projects-cta::after {
   transform: scaleX(0);
   transition: transform .28s;
 }
-nav a[aria-current]::after, nav a:is(:hover, :focus-visible)::after, .projects-cta::after { transform: scaleX(1); }
-nav:has(a:not([aria-current]):is(:hover, :focus-visible)) a[aria-current]::after { transform: scaleX(0); }
+nav a[aria-current]::after, .projects-cta::after { transform: scaleX(1); }
+@media (hover: hover) {
+  nav a:not([aria-current]):hover { color: var(--accent); }
+}
 .intro { position: absolute; left: 6.15%; top: 41.9%; transform: translateY(-50%); }
 .tag, .degree, .actions, .projects-cta, .profile { display: flex; align-items: center; }
 .tag { font-size: max(13px, calc(1.33 * var(--u))); line-height: 1.32; gap: 1em; font-weight: 400; letter-spacing: .045em; }
@@ -159,7 +170,7 @@ h1 {
   margin: calc(2.15 * var(--u)) 0 calc(.94 * var(--u)) -.035em;
   color: white;
 }
-h1::after {
+h1::after, .about h2::after {
   content: "";
   width: .135em;
   height: .135em;
@@ -193,7 +204,7 @@ h1::after {
 .profile svg { width: 100%; height: 1.19em; fill: currentColor; }
 .profile:hover { color: var(--accent); }
 @media (max-aspect-ratio: 4/3) {
-  .hero { --u: 1.15vw; }
+  .hero, nav { --u: 1.15vw; }
   .intro { top: 40%; }
 }
 @media (max-width:850px) and (orientation:landscape) {
@@ -201,7 +212,8 @@ h1::after {
   nav { font-size: 13px; }
 }
 @media (max-aspect-ratio: 9/10), (max-width:680px) and (orientation:portrait) {
-  .hero { --u: 1vw; }
+  :root { --nav-height: calc(max(22px, env(safe-area-inset-top)) + clamp(41px, 10.4vw, 62px)); }
+  .hero, nav { --u: 1vw; }
   nav {
     padding:  max(22px, env(safe-area-inset-top)) 6% 0;
     justify-content: space-between;
@@ -219,9 +231,109 @@ h1::after {
   .shade { background: linear-gradient(#000 17%, #000f 38%, #000a 51%, transparent 74%); }
 }
 @media (max-height:500px) and (orientation:landscape) {
+  :root { --nav-height: 52px; }
   .intro { top: 45%; }
   nav { padding-top: 12px; }
   .tag { font-size: 11px; }
+}
+
+/* Sobre mí */
+.about {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 43.5% 49.5%;
+  align-items: center;
+  padding-block: calc(var(--nav-height) + 1.5rem) clamp(36px, 13svh, 150px);
+}
+.about-copy {
+  grid-column: 2;
+  justify-self: center;
+  width: min(92.5%, 820px);
+  text-wrap: pretty;
+}
+.about h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font: 350 clamp(33px, min(3.55vw, 7.5svh), 58px)/1.12 "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: -.04em;
+  margin-bottom: min(3.3vw, 5.5svh);
+}
+.about-lead {
+  font-size: clamp(18px, min(1.95vw, 4svh), 31px);
+  line-height: 1.36;
+  letter-spacing: -.022em;
+  font-weight: 360;
+}
+.about-detail {
+  margin-top: min(1.85vw, 3.4svh);
+  color: #bcbcbc;
+  font-size: clamp(16px, min(1.425vw, 3svh), 23px);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  font-weight: 360;
+}
+.about-art {
+  position: absolute;
+  z-index: -1;
+  width: 48%;
+  height: auto;
+  left: -3.8%;
+  top: 55.36%;
+  transform: translateY(-37.5%);
+  pointer-events: none;
+}
+@media (max-width: 559px), (max-aspect-ratio: 9/10), (max-width: 760px) and (orientation: portrait) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    padding-block: calc(var(--nav-height) + clamp(32px, 8.2svh, 84px)) 0;
+  }
+  .about-copy { width: 88%; max-width: 640px; }
+  .about h2 { font-size: clamp(30px, 8.7vw, 45px); margin-bottom: clamp(22px, 4svh, 38px); }
+  .about-lead { font-size: clamp(17px, 4.95vw, 25px); }
+  .about-detail { margin-top: 1em; font-size: clamp(15px, 4vw, 19px); }
+  .about-art {
+    position: static;
+    transform: none;
+    flex: 1 0 min(58vw, 340px);
+    min-height: 0;
+    max-height: min(84vw, 600px);
+    margin-top: auto;
+    width: 94%;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 97%, transparent);
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+@media (min-aspect-ratio: 9/17) and (orientation: portrait) {
+  .about-art { object-position: center 17%; }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 9/17) and (orientation: portrait) {
+  .about { padding-top: calc(var(--nav-height) + 4svh); }
+  .about h2 { margin-bottom: 3.75svh; }
+  .about-detail { margin-top: .9em; }
+}
+@media (min-width: 560px) and (max-height: 530px) and (orientation: landscape) {
+  .about { padding-block: calc(var(--nav-height) + 12px) 20px; }
+  .about h2 { font-size: clamp(26px, 3.55vw, 36px); margin-bottom: 4svh; }
+  .about-lead { font-size: clamp(16px, 1.95vw, 20px); }
+  .about-detail { font-size: clamp(14px, 1.55vw, 16px); line-height: 1.35; }
+}
+
+@media (pointer: fine) {
+  :root { overscroll-behavior-y: none; }
+}
+/* En pantallas táctiles el navegador gestiona el gesto completo. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  :root { scroll-snap-type: y mandatory; }
+  .hero, .about { scroll-snap-align: start; scroll-snap-stop: always; }
+  main > .wrap {
+    scroll-snap-align: start;
+    scroll-margin-top: var(--nav-height);
+  }
+  footer { scroll-snap-align: end; }
 }
 
 /* Secciones y proyectos */
@@ -257,7 +369,7 @@ h1::after {
 .detail { grid-column: 1 / -1; color: var(--body); border-top: 1px solid var(--line); padding-block: 18px 4px; line-height: 1.62; }
 .detail p + p { margin-top: 12px; }
 .outcome { color: var(--accent); font-weight: 700; }
-.detail:target { scroll-margin-block-start: 28px; }
+.detail:target { scroll-margin-block-start: calc(var(--nav-height) + 28px); }
 
 /* Formación y experiencia */
 .timeline { list-style: none; padding: 0; position: relative; }
@@ -336,7 +448,7 @@ footer a.text-link { font-size: inherit; color: var(--white); }
   .project { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; }
+  :root { scroll-behavior: auto; scroll-snap-type: none; }
   *, *::after { transition: none !important; }
   .projects-cta:hover svg { transform: none; }
 }
