@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 350" stroke-linejoin="round">
+<defs>
+<linearGradient id="line" x2="1" y2="1"><stop offset="0" stop-color="#c3c0c2"/><stop offset="0.5" stop-color="#858287"/><stop offset="1" stop-color="#3a393c"/></linearGradient>
+<linearGradient id="edge" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#777577"/><stop offset="0.5" stop-color="#383638"/><stop offset="1" stop-color="#18181a"/></linearGradient>
+<linearGradient id="slab" x2="1" y2="1"><stop offset="0" stop-color="#39373a"/><stop offset="0.25" stop-color="#1c1c1f"/><stop offset="0.5" stop-color="#0a090a"/><stop offset="0.75" stop-color="#1e1b1b"/><stop offset="1" stop-color="#101011"/></linearGradient>
+<linearGradient id="left" x2="1" y2="1"><stop offset="0" stop-color="#262527"/><stop offset="0.33" stop-color="#0b0b0c"/><stop offset="0.67" stop-color="#0a090a"/><stop offset="1" stop-color="#171413"/></linearGradient>
+<linearGradient id="right" x2="1" y2="1"><stop offset="0" stop-color="#3d3734"/><stop offset="0.33" stop-color="#252223"/><stop offset="0.67" stop-color="#131215"/><stop offset="1" stop-color="#0b0b0d"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop offset="0" stop-color="#914006"/><stop offset="0.33" stop-color="#732801"/><stop offset="0.67" stop-color="#491903"/><stop offset="1" stop-color="#733200"/></linearGradient>
+<linearGradient id="fire" x2="1" y2="1"><stop offset="0" stop-color="#7e3000"/><stop offset="0.33" stop-color="#aa4604"/><stop offset="0.67" stop-color="#c76707"/><stop offset="1" stop-color="#ffb534"/></linearGradient>
+<linearGradient id="orange" x2="1" y2="1"><stop offset="0" stop-color="#ffb950"/><stop offset="0.5" stop-color="#d57719"/><stop offset="1" stop-color="#ffa62b"/></linearGradient>
+<linearGradient id="top" x2="1" y2="1"><stop offset="0" stop-color="#77767a"/><stop offset="0.5" stop-color="#5a595e"/><stop offset="1" stop-color="#38373b"/></linearGradient>
+<radialGradient id="aura"><stop offset="0" stop-color="#ff9c36" stop-opacity="0.8"/><stop offset="0.33" stop-color="#fe770f" stop-opacity="0.26"/><stop offset="0.67" stop-color="#e8670a" stop-opacity="0.07"/><stop offset="1" stop-color="#e66400" stop-opacity="0"/></radialGradient>
+<radialGradient id="black"><stop offset="0" stop-color="#000000" stop-opacity="1"/><stop offset="0.5" stop-color="#000000" stop-opacity="0.9"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x2="1" y2="0"><stop offset="0" stop-color="#0e0e10"/><stop offset="0.17" stop-color="#171619"/><stop offset="0.33" stop-color="#b6763c"/><stop offset="0.5" stop-color="#ffc876"/><stop offset="0.67" stop-color="#8e532b"/><stop offset="0.83" stop-color="#211d1a"/><stop offset="1" stop-color="#171719"/></linearGradient>
+<linearGradient id="face0" x2="1" y2="1"><stop offset="0" stop-color="#464447"/><stop offset="0.5" stop-color="#29292c"/><stop offset="1" stop-color="#141418"/></linearGradient>
+<linearGradient id="face1" x2="1" y2="1"><stop offset="0" stop-color="#262528"/><stop offset="0.5" stop-color="#171619"/><stop offset="1" stop-color="#101011"/></linearGradient>
+<linearGradient id="face2" x2="1" y2="1"><stop offset="0" stop-color="#3b393d"/><stop offset="0.5" stop-color="#202023"/><stop offset="1" stop-color="#111113"/></linearGradient>
+<linearGradient id="face3" x2="1" y2="1"><stop offset="0" stop-color="#302f31"/><stop offset="0.5" stop-color="#1d1b1d"/><stop offset="1" stop-color="#141315"/></linearGradient>
+<linearGradient id="face4" x2="1" y2="1"><stop offset="0" stop-color="#ffb336"/><stop offset="0.5" stop-color="#ef7a05"/><stop offset="1" stop-color="#b04400"/></linearGradient>
+<linearGradient id="face5" x2="1" y2="1"><stop offset="0" stop-color="#ed7111"/><stop offset="0.5" stop-color="#c24700"/><stop offset="1" stop-color="#9a3300"/></linearGradient>
+<linearGradient id="face6" x2="1" y2="1"><stop offset="0" stop-color="#fffaad"/><stop offset="0.5" stop-color="#ffcc47"/><stop offset="1" stop-color="#ffa01d"/></linearGradient>
+<linearGradient id="face7" x2="1" y2="1"><stop offset="0" stop-color="#969499"/><stop offset="0.5" stop-color="#666468"/><stop offset="1" stop-color="#525155"/></linearGradient>
+<linearGradient id="face8" x2="1" y2="1"><stop offset="0" stop-color="#6d6c6e"/><stop offset="0.5" stop-color="#49474a"/><stop offset="1" stop-color="#373638"/></linearGradient>
+<linearGradient id="face9" x2="1" y2="1"><stop offset="0" stop-color="#77767c"/><stop offset="0.5" stop-color="#5b5b5e"/><stop offset="1" stop-color="#444447"/></linearGradient>
+<linearGradient id="face10" x2="1" y2="1"><stop offset="0" stop-color="#a3a2a4"/><stop offset="0.5" stop-color="#75757a"/><stop offset="1" stop-color="#474649"/></linearGradient>
+<g id="lit"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face4)" stroke="#efa42b" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face5)" stroke="#efa42b" stroke-width="0.58"/><path d="M-13.88 0L0 -7.36 13.88 0 0 7.36Z" fill="url(#face6)" stroke="#ffde72" stroke-width="0.55"/><path d="M-13.88 0L0 -7.36 13.88 0" fill="none" stroke="#fff5b4" stroke-width="0.68"/></g>
+<g id="wall0"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face0)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/></g>
+<g id="cap0"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face0)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/><path d="M-13.88 0L0 -7.36 13.88 0 0 7.36Z" fill="url(#face7)" stroke="#19191b" stroke-width="0.55"/><path d="M-13.88 0L0 -7.36 13.88 0" fill="none" stroke="url(#line)" stroke-width="0.68"/></g>
+<g id="wall1"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/></g>
+<g id="cap1"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/><path d="M-13.88 0L0 -7.36 13.88 0 0 7.36Z" fill="url(#face8)" stroke="#19191b" stroke-width="0.55"/><path d="M-13.88 0L0 -7.36 13.88 0" fill="none" stroke="url(#line)" stroke-width="0.68"/></g>
+<g id="wall2"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face2)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/></g>
+<g id="cap2"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face2)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/><path d="M-13.88 0L0 -7.36 13.88 0 0 7.36Z" fill="url(#face9)" stroke="#19191b" stroke-width="0.55"/><path d="M-13.88 0L0 -7.36 13.88 0" fill="none" stroke="url(#line)" stroke-width="0.68"/></g>
+<g id="wall3"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face3)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/></g>
+<g id="cap3"><path d="M-13.88 0L0 7.36v14.4l-13.88 -7.36Z" fill="url(#face3)" stroke="#080809" stroke-width="0.58"/><path d="M0 7.36L13.88 0v14.4l-13.88 7.36Z" fill="url(#face1)" stroke="#080809" stroke-width="0.58"/><path d="M-13.88 0L0 -7.36 13.88 0 0 7.36Z" fill="url(#face10)" stroke="#19191b" stroke-width="0.55"/><path d="M-13.88 0L0 -7.36 13.88 0" fill="none" stroke="url(#line)" stroke-width="0.68"/></g>
+</defs>
+<ellipse cx="210" cy="172" rx="196" ry="166" opacity="0.32" fill="url(#aura)"/><ellipse cx="200" cy="265" rx="195" ry="77" opacity="1" fill="url(#black)"/><ellipse cx="194" cy="301" rx="126" ry="37" opacity="0.32" fill="url(#aura)"/><ellipse cx="200" cy="305" rx="27" ry="42" opacity="0.26" fill="url(#aura)"/><g transform="translate(200 210)"><path d="M-164 0v16L0 104 164 16V0Z" fill="#09090a"/><path d="M-164 0v16L0 104V88Z" fill="url(#left)"/><path d="M-164 0L0 -88 164 0 0 88Z" fill="url(#slab)" stroke="#413e40" stroke-width="0.7"/><path d="M-163 0L0 88 163 0" fill="none" stroke="url(#rim)" stroke-width="1.25"/><path d="M0 88v16" fill="none" stroke="#a56528" stroke-width="0.8"/></g>
+<use xlink:href="#wall2" x="200" y="56.82"/>
+<use xlink:href="#wall3" x="200" y="42.42"/>
+<use xlink:href="#wall0" x="200" y="28.02"/>
+<use xlink:href="#cap1" x="200" y="13.62"/>
+<use xlink:href="#wall2" x="214" y="107.44"/>
+<use xlink:href="#wall3" x="214" y="93.04"/>
+<use xlink:href="#wall0" x="214" y="78.64"/>
+<use xlink:href="#cap1" x="214" y="64.24"/>
+<use xlink:href="#wall0" x="186" y="78.64"/>
+<use xlink:href="#wall1" x="186" y="64.24"/>
+<use xlink:href="#cap2" x="186" y="49.84"/>
+<use xlink:href="#wall0" x="228" y="129.26"/>
+<use xlink:href="#cap1" x="228" y="114.86"/>
+<use xlink:href="#wall1" x="200" y="129.26"/>
+<use xlink:href="#wall2" x="200" y="114.86"/>
+<use xlink:href="#wall3" x="200" y="100.46"/>
+<use xlink:href="#wall0" x="200" y="86.06"/>
+<use xlink:href="#wall1" x="200" y="71.66"/>
+<use xlink:href="#cap2" x="200" y="57.26"/>
+<use xlink:href="#wall1" x="172" y="114.86"/>
+<use xlink:href="#wall2" x="172" y="100.46"/>
+<use xlink:href="#cap3" x="172" y="86.06"/>
+<use xlink:href="#wall0" x="242" y="122.28"/>
+<use xlink:href="#wall1" x="242" y="107.88"/>
+<use xlink:href="#cap2" x="242" y="93.48"/>
+<use xlink:href="#cap1" x="214" y="136.68"/>
+<use xlink:href="#wall2" x="186" y="122.28"/>
+<use xlink:href="#wall3" x="186" y="107.88"/>
+<use xlink:href="#cap0" x="186" y="93.48"/>
+<use xlink:href="#cap0" x="158" y="122.28"/>
+<use xlink:href="#cap0" x="256" y="115.3"/>
+<use xlink:href="#cap2" x="228" y="129.7"/>
+<use xlink:href="#wall3" x="200" y="129.7"/>
+<use xlink:href="#wall0" x="200" y="115.3"/>
+<use xlink:href="#wall1" x="200" y="100.9"/>
+<use xlink:href="#cap2" x="200" y="86.5"/>
+<use xlink:href="#lit" x="172" y="129.7"/>
+<use xlink:href="#cap0" x="144" y="115.3"/>
+<use xlink:href="#cap3" x="270" y="122.72"/>
+<use xlink:href="#cap0" x="242" y="108.32"/>
+<use xlink:href="#cap0" x="214" y="137.12"/>
+<use xlink:href="#wall1" x="186" y="122.72"/>
+<use xlink:href="#wall2" x="186" y="108.32"/>
+<use xlink:href="#cap3" x="186" y="93.92"/>
+<use xlink:href="#cap0" x="158" y="108.32"/>
+<use xlink:href="#cap1" x="130" y="93.92"/>
+<use xlink:href="#lit" x="284" y="130.14"/>
+<use xlink:href="#wall3" x="256" y="130.14"/>
+<use xlink:href="#cap0" x="256" y="115.74"/>
+<use xlink:href="#wall0" x="228" y="158.94"/>
+<use xlink:href="#wall1" x="228" y="144.54"/>
+<use xlink:href="#wall2" x="228" y="130.14"/>
+<use xlink:href="#wall3" x="228" y="115.74"/>
+<use xlink:href="#wall0" x="228" y="101.34"/>
+<use xlink:href="#cap1" x="228" y="86.94"/>
+<use xlink:href="#wall1" x="200" y="158.94"/>
+<use xlink:href="#wall2" x="200" y="144.54"/>
+<use xlink:href="#cap3" x="200" y="130.14"/>
+<use xlink:href="#wall1" x="172" y="144.54"/>
+<use xlink:href="#wall2" x="172" y="130.14"/>
+<use xlink:href="#cap3" x="172" y="115.74"/>
+<use xlink:href="#wall2" x="144" y="144.54"/>
+<use xlink:href="#wall3" x="144" y="130.14"/>
+<use xlink:href="#wall0" x="144" y="115.74"/>
+<use xlink:href="#wall1" x="144" y="101.34"/>
+<use xlink:href="#cap2" x="144" y="86.94"/>
+<use xlink:href="#wall3" x="116" y="115.74"/>
+<use xlink:href="#cap0" x="116" y="101.34"/>
+<use xlink:href="#cap2" x="298" y="123.16"/>
+<use xlink:href="#wall1" x="270" y="108.76"/>
+<use xlink:href="#cap2" x="270" y="94.36"/>
+<use xlink:href="#cap3" x="242" y="137.56"/>
+<use xlink:href="#cap3" x="214" y="166.36"/>
+<use xlink:href="#cap0" x="186" y="151.96"/>
+<use xlink:href="#cap2" x="158" y="151.96"/>
+<use xlink:href="#wall2" x="130" y="151.96"/>
+<use xlink:href="#wall3" x="130" y="137.56"/>
+<use xlink:href="#lit" x="130" y="123.16"/>
+<use xlink:href="#wall1" x="102" y="137.56"/>
+<use xlink:href="#wall2" x="102" y="123.16"/>
+<use xlink:href="#wall3" x="102" y="108.76"/>
+<use xlink:href="#cap0" x="102" y="94.36"/>
+<use xlink:href="#wall3" x="312" y="159.38"/>
+<use xlink:href="#wall0" x="312" y="144.98"/>
+<use xlink:href="#wall1" x="312" y="130.58"/>
+<use xlink:href="#cap2" x="312" y="116.18"/>
+<use xlink:href="#wall3" x="284" y="144.98"/>
+<use xlink:href="#wall0" x="284" y="130.58"/>
+<use xlink:href="#wall1" x="284" y="116.18"/>
+<use xlink:href="#cap2" x="284" y="101.78"/>
+<use xlink:href="#wall0" x="256" y="144.98"/>
+<use xlink:href="#wall1" x="256" y="130.58"/>
+<use xlink:href="#lit" x="256" y="116.18"/>
+<use xlink:href="#wall2" x="228" y="159.38"/>
+<use xlink:href="#wall3" x="228" y="144.98"/>
+<use xlink:href="#wall0" x="228" y="130.58"/>
+<use xlink:href="#cap1" x="228" y="116.18"/>
+<use xlink:href="#wall3" x="200" y="159.38"/>
+<use xlink:href="#wall0" x="200" y="144.98"/>
+<use xlink:href="#wall1" x="200" y="130.58"/>
+<use xlink:href="#wall2" x="200" y="116.18"/>
+<use xlink:href="#cap3" x="200" y="101.78"/>
+<use xlink:href="#cap2" x="172" y="159.38"/>
+<use xlink:href="#cap3" x="144" y="159.38"/>
+<use xlink:href="#cap3" x="116" y="144.98"/>
+<use xlink:href="#wall1" x="88" y="130.58"/>
+<use xlink:href="#wall2" x="88" y="116.18"/>
+<use xlink:href="#cap3" x="88" y="101.78"/>
+<use xlink:href="#wall0" x="326" y="195.6"/>
+<use xlink:href="#wall1" x="326" y="181.2"/>
+<use xlink:href="#cap2" x="326" y="166.8"/>
+<use xlink:href="#wall2" x="298" y="166.8"/>
+<use xlink:href="#cap3" x="298" y="152.4"/>
+<use xlink:href="#wall3" x="270" y="181.2"/>
+<use xlink:href="#wall0" x="270" y="166.8"/>
+<use xlink:href="#wall1" x="270" y="152.4"/>
+<use xlink:href="#wall2" x="270" y="138"/>
+<use xlink:href="#cap3" x="270" y="123.6"/>
+<use xlink:href="#wall3" x="242" y="181.2"/>
+<use xlink:href="#wall0" x="242" y="166.8"/>
+<use xlink:href="#cap1" x="242" y="152.4"/>
+<use xlink:href="#lit" x="214" y="166.8"/>
+<use xlink:href="#cap3" x="186" y="152.4"/>
+<use xlink:href="#cap0" x="158" y="166.8"/>
+<use xlink:href="#cap1" x="130" y="152.4"/>
+<use xlink:href="#wall1" x="102" y="181.2"/>
+<use xlink:href="#wall2" x="102" y="166.8"/>
+<use xlink:href="#wall3" x="102" y="152.4"/>
+<use xlink:href="#cap0" x="102" y="138"/>
+<use xlink:href="#wall0" x="74" y="195.6"/>
+<use xlink:href="#wall1" x="74" y="181.2"/>
+<use xlink:href="#wall2" x="74" y="166.8"/>
+<use xlink:href="#wall3" x="74" y="152.4"/>
+<use xlink:href="#wall0" x="74" y="138"/>
+<use xlink:href="#cap1" x="74" y="123.6"/>
+<use xlink:href="#wall0" x="312" y="203.02"/>
+<use xlink:href="#wall1" x="312" y="188.62"/>
+<use xlink:href="#wall2" x="312" y="174.22"/>
+<use xlink:href="#wall3" x="312" y="159.82"/>
+<use xlink:href="#cap0" x="312" y="145.42"/>
+<use xlink:href="#wall0" x="284" y="188.62"/>
+<use xlink:href="#cap1" x="284" y="174.22"/>
+<use xlink:href="#cap1" x="256" y="188.62"/>
+<use xlink:href="#wall3" x="228" y="203.02"/>
+<use xlink:href="#wall0" x="228" y="188.62"/>
+<use xlink:href="#wall1" x="228" y="174.22"/>
+<use xlink:href="#wall2" x="228" y="159.82"/>
+<use xlink:href="#cap3" x="228" y="145.42"/>
+<use xlink:href="#wall0" x="200" y="203.02"/>
+<use xlink:href="#wall1" x="200" y="188.62"/>
+<use xlink:href="#wall2" x="200" y="174.22"/>
+<use xlink:href="#wall3" x="200" y="159.82"/>
+<use xlink:href="#cap0" x="200" y="145.42"/>
+<use xlink:href="#wall0" x="172" y="188.62"/>
+<use xlink:href="#wall1" x="172" y="174.22"/>
+<use xlink:href="#wall2" x="172" y="159.82"/>
+<use xlink:href="#cap3" x="172" y="145.42"/>
+<use xlink:href="#wall1" x="144" y="188.62"/>
+<use xlink:href="#wall2" x="144" y="174.22"/>
+<use xlink:href="#wall3" x="144" y="159.82"/>
+<use xlink:href="#wall0" x="144" y="145.42"/>
+<use xlink:href="#cap1" x="144" y="131.02"/>
+<use xlink:href="#wall1" x="116" y="174.22"/>
+<use xlink:href="#cap2" x="116" y="159.82"/>
+<use xlink:href="#wall0" x="88" y="203.02"/>
+<use xlink:href="#cap1" x="88" y="188.62"/>
+<use xlink:href="#wall0" x="298" y="210.44"/>
+<use xlink:href="#wall1" x="298" y="196.04"/>
+<use xlink:href="#wall2" x="298" y="181.64"/>
+<use xlink:href="#wall3" x="298" y="167.24"/>
+<use xlink:href="#wall0" x="298" y="152.84"/>
+<use xlink:href="#cap1" x="298" y="138.44"/>
+<use xlink:href="#cap3" x="270" y="196.04"/>
+<use xlink:href="#cap0" x="242" y="181.64"/>
+<use xlink:href="#cap0" x="214" y="210.44"/>
+<use xlink:href="#wall0" x="186" y="210.44"/>
+<use xlink:href="#wall1" x="186" y="196.04"/>
+<use xlink:href="#wall2" x="186" y="181.64"/>
+<use xlink:href="#wall3" x="186" y="167.24"/>
+<use xlink:href="#wall0" x="186" y="152.84"/>
+<use xlink:href="#wall1" x="186" y="138.44"/>
+<use xlink:href="#cap2" x="186" y="124.04"/>
+<use xlink:href="#wall2" x="158" y="210.44"/>
+<use xlink:href="#lit" x="158" y="196.04"/>
+<use xlink:href="#wall1" x="130" y="167.24"/>
+<use xlink:href="#cap2" x="130" y="152.84"/>
+<use xlink:href="#wall0" x="102" y="210.44"/>
+<use xlink:href="#wall1" x="102" y="196.04"/>
+<use xlink:href="#cap2" x="102" y="181.64"/>
+<use xlink:href="#wall0" x="284" y="217.86"/>
+<use xlink:href="#wall1" x="284" y="203.46"/>
+<use xlink:href="#wall2" x="284" y="189.06"/>
+<use xlink:href="#wall3" x="284" y="174.66"/>
+<use xlink:href="#wall0" x="284" y="160.26"/>
+<use xlink:href="#wall1" x="284" y="145.86"/>
+<use xlink:href="#cap2" x="284" y="131.46"/>
+<use xlink:href="#wall2" x="256" y="203.46"/>
+<use xlink:href="#wall3" x="256" y="189.06"/>
+<use xlink:href="#cap0" x="256" y="174.66"/>
+<use xlink:href="#wall1" x="228" y="203.46"/>
+<use xlink:href="#wall2" x="228" y="189.06"/>
+<use xlink:href="#wall3" x="228" y="174.66"/>
+<use xlink:href="#wall0" x="228" y="160.26"/>
+<use xlink:href="#wall1" x="228" y="145.86"/>
+<use xlink:href="#cap2" x="228" y="131.46"/>
+<use xlink:href="#cap2" x="200" y="203.46"/>
+<use xlink:href="#cap0" x="172" y="217.86"/>
+<use xlink:href="#wall2" x="144" y="203.46"/>
+<use xlink:href="#wall3" x="144" y="189.06"/>
+<use xlink:href="#wall0" x="144" y="174.66"/>
+<use xlink:href="#cap1" x="144" y="160.26"/>
+<use xlink:href="#wall0" x="116" y="217.86"/>
+<use xlink:href="#wall1" x="116" y="203.46"/>
+<use xlink:href="#wall2" x="116" y="189.06"/>
+<use xlink:href="#lit" x="116" y="174.66"/>
+<use xlink:href="#wall0" x="270" y="225.28"/>
+<use xlink:href="#wall1" x="270" y="210.88"/>
+<use xlink:href="#wall2" x="270" y="196.48"/>
+<use xlink:href="#wall3" x="270" y="182.08"/>
+<use xlink:href="#cap0" x="270" y="167.68"/>
+<use xlink:href="#lit" x="242" y="210.88"/>
+<use xlink:href="#wall1" x="214" y="182.08"/>
+<use xlink:href="#lit" x="214" y="167.68"/>
+<use xlink:href="#wall0" x="186" y="196.48"/>
+<use xlink:href="#wall1" x="186" y="182.08"/>
+<use xlink:href="#wall2" x="186" y="167.68"/>
+<use xlink:href="#cap3" x="186" y="153.28"/>
+<use xlink:href="#cap1" x="158" y="210.88"/>
+<use xlink:href="#wall0" x="130" y="225.28"/>
+<use xlink:href="#wall1" x="130" y="210.88"/>
+<use xlink:href="#wall2" x="130" y="196.48"/>
+<use xlink:href="#wall3" x="130" y="182.08"/>
+<use xlink:href="#wall0" x="130" y="167.68"/>
+<use xlink:href="#cap1" x="130" y="153.28"/>
+<use xlink:href="#wall0" x="256" y="232.7"/>
+<use xlink:href="#wall1" x="256" y="218.3"/>
+<use xlink:href="#wall2" x="256" y="203.9"/>
+<use xlink:href="#cap3" x="256" y="189.5"/>
+<use xlink:href="#wall0" x="228" y="218.3"/>
+<use xlink:href="#wall1" x="228" y="203.9"/>
+<use xlink:href="#cap2" x="228" y="189.5"/>
+<use xlink:href="#wall1" x="200" y="218.3"/>
+<use xlink:href="#wall2" x="200" y="203.9"/>
+<use xlink:href="#wall3" x="200" y="189.5"/>
+<use xlink:href="#wall0" x="200" y="175.1"/>
+<use xlink:href="#cap1" x="200" y="160.7"/>
+<use xlink:href="#wall0" x="172" y="218.3"/>
+<use xlink:href="#cap1" x="172" y="203.9"/>
+<use xlink:href="#wall0" x="144" y="232.7"/>
+<use xlink:href="#wall1" x="144" y="218.3"/>
+<use xlink:href="#wall2" x="144" y="203.9"/>
+<use xlink:href="#wall3" x="144" y="189.5"/>
+<use xlink:href="#wall0" x="144" y="175.1"/>
+<use xlink:href="#wall1" x="144" y="160.7"/>
+<use xlink:href="#cap2" x="144" y="146.3"/>
+<use xlink:href="#wall0" x="242" y="240.12"/>
+<use xlink:href="#cap1" x="242" y="225.72"/>
+<use xlink:href="#wall2" x="214" y="240.12"/>
+<use xlink:href="#cap3" x="214" y="225.72"/>
+<use xlink:href="#wall2" x="186" y="240.12"/>
+<use xlink:href="#wall3" x="186" y="225.72"/>
+<use xlink:href="#cap0" x="186" y="211.32"/>
+<use xlink:href="#wall0" x="158" y="240.12"/>
+<use xlink:href="#cap1" x="158" y="225.72"/>
+<use xlink:href="#wall0" x="228" y="247.54"/>
+<use xlink:href="#wall1" x="228" y="233.14"/>
+<use xlink:href="#wall2" x="228" y="218.74"/>
+<use xlink:href="#cap3" x="228" y="204.34"/>
+<use xlink:href="#cap1" x="200" y="247.54"/>
+<use xlink:href="#cap0" x="172" y="247.54"/>
+<use xlink:href="#wall0" x="214" y="254.96"/>
+<use xlink:href="#wall1" x="214" y="240.56"/>
+<use xlink:href="#wall2" x="214" y="226.16"/>
+<use xlink:href="#wall3" x="214" y="211.76"/>
+<use xlink:href="#cap0" x="214" y="197.36"/>
+<use xlink:href="#wall0" x="186" y="254.96"/>
+<use xlink:href="#wall1" x="186" y="240.56"/>
+<use xlink:href="#lit" x="186" y="226.16"/>
+<use xlink:href="#wall0" x="200" y="262.38"/>
+<use xlink:href="#wall1" x="200" y="247.98"/>
+<use xlink:href="#cap2" x="200" y="233.58"/>
+<ellipse cx="172" cy="132.7" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="284" cy="133.14" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="130" cy="126.16" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="256" cy="119.18" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="214" cy="169.8" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="158" cy="199.04" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="116" cy="177.66" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="242" cy="213.88" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="214" cy="170.68" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/><ellipse cx="186" cy="229.16" rx="37.1" ry="32.9" opacity="0.43" fill="url(#aura)"/></svg>

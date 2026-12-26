@@ -774,14 +774,17 @@
   const sizes = new ResizeObserver(measure)
   for (const item of [canvas, hero.querySelector(".intro"), caption, links]) sizes.observe(item)
   document.fonts.ready.then(measure)
+  // Mantener el último fotograma mientras se desliza la portada. El borde
+  // del canvas puede seguir en contacto con la pantalla al leer Sobre mí.
   new IntersectionObserver(entries => {
-    visible = entries[entries.length - 1].isIntersecting
+    const entry = entries[entries.length - 1]
+    visible = entry.intersectionRatio >= .95 || (entry.isIntersecting && entry.boundingClientRect.top >= -1)
     if (!visible) {
       lastFrame = null
       leave()
     }
     request()
-  }).observe(canvas)
+  }, { threshold: [.95, 1] }).observe(canvas)
   motion.addEventListener("change", () => { leave(); request() })
   document.addEventListener("visibilitychange", () => {
     lastFrame = null

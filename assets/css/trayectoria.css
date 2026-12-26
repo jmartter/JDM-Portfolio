@@ -1,0 +1,198 @@
+/* La cabecera fija ocupa el espacio anterior a la línea de tiempo. */
+.career {
+  --accent: #ff9800;
+  --node-size: clamp(36px, 3.1vw, 54px);
+  --tail: clamp(34px, 8.5dvh, 105px);
+  scroll-margin-top: var(--nav-height);
+  min-height: calc(100dvh - var(--nav-height));
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-block: clamp(16px, 2.4dvh, 42px) clamp(22px, 5.5dvh, 68px);
+  background: #000;
+  color: #f5f5f5;
+  font: 370 1rem/1.3 "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: -.012em;
+}
+#recorrido {
+  margin-bottom: clamp(14px, 3.65dvh, 52px);
+  font: 320 clamp(38px, min(4vw, 7.1dvh), 68px)/1.13 "IBM Plex Sans", system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: -.018em;
+}
+.timeline {
+  position: relative;
+  list-style: none;
+  padding: 0 0 var(--tail);
+  width: min(87.7%, 1580px);
+  margin-inline: auto;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc((100% - var(--tail)) / (2 * var(--total, 5)));
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(#909094, #616165 88%, transparent);
+  transform-origin: bottom;
+}
+.timeline li {
+  --shift: 14px;
+  --delay: calc(.36s + var(--step, 0) * .32s);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(58px, 6.6vw, 116px) minmax(0, 1fr);
+  align-items: center;
+  padding-block: 5px;
+}
+.timeline .experience { --shift: -14px; }
+.timeline .node {
+  grid-area: 1 / 2;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--node-size);
+  aspect-ratio: 1;
+  background: #050505;
+  border: 2px solid #aeaeaf;
+  border-radius: 25%;
+  color: #dedee0;
+}
+.node .icon { width: 55%; height: 55%; stroke-width: 1.5; }
+.timeline .node::after {
+  content: "";
+  position: absolute;
+  width: clamp(12px, 2.15vw, 40px);
+  height: 1px;
+  top: 50%;
+  right: 100%;
+  background: linear-gradient(to left, currentColor, transparent);
+}
+.experience .node::after { left: 100%; transform: rotate(180deg); }
+.timeline .current .node {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px #ff960047, 0 0 25px #ff87003d, inset 0 0 14px #ff960033;
+}
+.milestone {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  gap: 4%;
+  align-items: center;
+}
+.experience .milestone { grid-column: 3; padding-left: 6%; grid-template-columns: 34% minmax(0, 1fr); }
+.milestone img {
+  display: block;
+  justify-self: end;
+  width: 100%;
+  height: auto;
+  max-height: clamp(44px, 4.7vw, 84px);
+  object-fit: contain;
+  object-position: right center;
+}
+.experience img { object-position: center; }
+.milestone .details {
+  position: relative;
+  padding-left: clamp(14px, 2vw, 36px);
+}
+.milestone .details::before {
+  content: "";
+  position: absolute;
+  inset: 14% auto 14% 0;
+  width: 2px;
+  background: var(--accent);
+}
+.milestone h3 {
+  font-size: clamp(15px, 1.36vw, 24px);
+  line-height: 1.16;
+  font-weight: 580;
+  letter-spacing: -.02em;
+}
+.education:not(.current) h3 { font-size: clamp(15px, 1.2vw, 22px); }
+.education:last-child h3 { font-size: clamp(14px, 1.08vw, 19px); }
+.milestone p {
+  margin-top: clamp(4px, .7dvh, 9px);
+  color: #c4c4c7;
+  font-size: clamp(12px, .98vw, 17px);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.experience p { font-size: clamp(12px, 1.1vw, 19px); }
+.milestone .date {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  margin-top: clamp(5px, 1dvh, 12px);
+  font-size: clamp(13px, 1.12vw, 20px);
+}
+.date .icon { stroke-width: 1.45; }
+@media (min-width: 1200px) {
+  .experience.current img { max-width: 11.2vw; justify-self: center; }
+  .education:not(.current) p:not(.date) { font-size: clamp(12px, .92vw, 16px); }
+}
+@media (max-width: 1199px) {
+  .milestone { grid-template-columns: 34% minmax(0, 1fr); gap: 3%; }
+  .experience .milestone { grid-template-columns: 31% minmax(0, 1fr); padding-left: 3%; }
+  .milestone .details { padding-left: 1.35vw; }
+}
+@media (max-height: 760px) {
+  .career { --tail: 5dvh; padding-block: 2.6dvh 4dvh; }
+  #recorrido { margin-bottom: 2.75dvh; }
+  .milestone p { margin-top: 4px; }
+}
+@media (max-width: 950px) {
+  .career { --node-size: 34px; --tail: 4dvh; }
+  .timeline { width: 90%; grid-auto-rows: auto; }
+  .timeline li { grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); }
+  .timeline .node::after { width: 12px; }
+  .timeline .milestone { grid-template-columns: 1fr; gap: 5px; padding-left: 0; }
+  .milestone img {
+    justify-self: start;
+    width: auto;
+    max-width: 145px;
+    height: 36px;
+    object-position: left center;
+  }
+  .milestone .details { padding-left: 13px; }
+  .milestone .details::before { inset-block: 4%; width: 1px; }
+  .milestone p { margin-top: 4px; }
+}
+@media (max-width: 720px) {
+  .career { --tail: 3dvh; padding-block: 2.6dvh 1.8dvh; }
+  #recorrido { font-size: clamp(32px, 8.7vw, 40px); margin-bottom: 2.3dvh; }
+  .timeline { width: min(89%, 490px); }
+  .timeline::before { left: calc(var(--node-size) / 2); }
+  .timeline li {
+    --shift: -14px;
+    grid-template-columns: var(--node-size) minmax(0, 1fr);
+    gap: 18px;
+    padding-block: 7px;
+  }
+  .timeline .node { grid-column: 1; border-width: 1.5px; }
+  .timeline .node::after { left: 100%; transform: rotate(180deg); }
+  .timeline .milestone { grid-column: 2; }
+  .milestone img { height: 34px; max-width: 138px; }
+  .milestone .details { padding-left: 0; }
+  .milestone .details::before { display: none; }
+  .milestone h3, .education:not(.current) h3 { font-size: 15px; }
+  .milestone p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .career.waiting { opacity: 0; }
+  .career.play #recorrido { animation: title-in .45s ease both; }
+  .career.play .timeline::before { animation: axis-in 1.75s .22s cubic-bezier(.33, 0, .25, 1) both; }
+  .play .node { animation: node-in .4s var(--delay) ease both; }
+  .play .current .node {
+    animation: node-in .4s var(--delay) ease both, light-up .45s calc(.45s + var(--total) * .32s) ease both;
+  }
+  .play .milestone { animation: entry-in .53s calc(var(--delay) + .08s) cubic-bezier(.2, .65, .3, 1) both; }
+}
+@keyframes title-in { from { opacity: 0; transform: translateY(7px); } }
+@keyframes axis-in { from { transform: scaleY(0); } }
+@keyframes node-in { from { opacity: 0; transform: scale(.88); } }
+@keyframes entry-in { from { opacity: 0; transform: translateX(var(--shift)); } }
+@keyframes light-up { from { color: #dedee0; border-color: #aeaeaf; box-shadow: none; } }

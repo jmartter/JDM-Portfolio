@@ -9,16 +9,29 @@
   <link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/estilos.css">
+  <link rel="stylesheet" href="assets/css/proyectos.css">
+  <link rel="stylesheet" href="assets/css/trayectoria.css">
+  <script defer src="assets/js/catalogo.js"></script>
+  <script defer src="assets/js/gestos.js"></script>
+  <script defer src="assets/js/proyectos.js"></script>
   <script defer src="assets/js/navegacion.js"></script>
   <script defer src="assets/js/cubos.js"></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <nav aria-label="Navegación principal">
-    <a href="#inicio" aria-current="location">Inicio</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#contacto">Contacto</a>
+    <a class="monogram" href="#inicio" aria-label="JDM · Inicio" inert>
+      <span>JDM</span>
+      <span class="credentials"><span>Ingeniero Informático</span> <span>Máster Big Data</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#inicio" aria-current="location">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#tecnologias">Tecnología</a>
+      <a href="#contacto">Contacto</a>
+    </div>
   </nav>
   <header class="hero">
     <canvas id="field" aria-hidden="true"></canvas>
@@ -51,133 +64,91 @@
       <img class="about-art" src="assets/img/sobre-mi.svg" alt="" width="750" height="1000">
     </section>
 
-    <div class="wrap">
-      <!-- PROYECTOS. Cada bloque article es una tarjeta independiente. -->
-      <section class="section" id="proyectos" aria-labelledby="trabajos">
-        <h2 id="trabajos">Proyectos destacados<span>.</span></h2>
-        <div class="project-grid">
-          <article class="project">
-            <img class="cover" src="assets/img/nyc-taxi.webp" alt="" width="600" height="600" loading="lazy">
-            <div class="card-copy">
-              <h3>NYC Taxi</h3>
-              <p>Ingesta y recuperación de datos de taxis entre dos regiones de AWS.</p>
-              <p class="tech">Amazon S3 · EC2 · AWS CLI</p>
-              <div class="project-links">
-                <button type="button" aria-controls="datos-taxi" hidden>Ver detalles</button>
-              </div>
-            </div>
-            <div class="detail" id="datos-taxi">
-              <p>Automaticé desde EC2 la carga en S3 de los viajes de taxis amarillos y verdes de 2022 a 2024. Organicé los archivos Parquet por tipo de taxi, año y mes.</p>
-              <p>Probé dos formas de recuperar datos. Para un fichero sobrescrito, restauré una versión anterior. Para la pérdida de un año de viajes de taxis amarillos, medí el tiempo de restauración desde una copia en otra región.</p>
-            </div>
-          </article>
-
-          <article class="project">
-            <img class="cover" src="assets/img/musica.webp" alt="" width="600" height="600" loading="lazy">
-            <div class="card-copy">
-              <h3>Recomendación musical</h3>
-              <p>Clasificación por género y búsqueda de canciones similares entre 13.010 temas.</p>
-              <p class="tech">Python · PyTorch · Librosa</p>
-              <div class="project-links">
-                <button type="button" aria-controls="datos-musica" hidden>Ver detalles</button>
-                <a href="https://github.com/jmartter/JupyterProject" target="_blank" rel="noopener noreferrer" aria-label="Código de recomendación musical en GitHub">GitHub<svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
-                <a href="https://huggingface.co/spaces/Jmartter/music-genre-classifier-recommendation" target="_blank" rel="noopener noreferrer" aria-label="Probar la demo de recomendación musical en Hugging Face">Demo<svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
-              </div>
-            </div>
-            <div class="detail" id="datos-musica">
-              <p>Para mi TFG entrené EfficientNet-B2 con espectrogramas de audio. Separé los artistas entre entrenamiento, validación y prueba para evaluar el modelo con intérpretes que no había visto.</p>
-              <p>El modelo acertó el género en el <strong>83 %</strong> de los casos de prueba entre siete géneros. Después compara la representación de cada canción y recomienda las tres más parecidas dentro del género predicho.</p>
-              <p class="outcome">Trabajo de fin de grado · 9,5/10</p>
-            </div>
-          </article>
-
-          <article class="project">
-            <img class="cover" src="assets/img/ciudad.webp" alt="" width="600" height="600" loading="lazy">
-            <div class="card-copy">
-              <h3>Ciudad Wakanda</h3>
-              <p>Ocho microservicios simulan una ciudad y muestran cómo cambian sus datos en tiempo real.</p>
-              <p class="tech">Java · Spring Boot · RabbitMQ</p>
-              <div class="project-links">
-                <button type="button" aria-controls="datos-ciudad" hidden>Ver detalles</button>
-              </div>
-            </div>
-            <div class="detail" id="datos-ciudad">
-              <p>Los servicios cargan ficheros CSV en MySQL y procesan registros en paralelo. RabbitMQ distribuye los eventos y la interfaz recibe las actualizaciones mediante SSE.</p>
-              <p>Docker Compose permite levantar el conjunto de servicios. Prometheus recoge las métricas y Grafana las muestra para seguir el comportamiento del sistema.</p>
-            </div>
-          </article>
-
-          <article class="project">
-            <img class="cover" src="assets/img/futbol.webp" alt="" width="600" height="600" loading="lazy">
-            <div class="card-copy">
-              <h3>Football Intelligence</h3>
-              <p>Comparador de futbolistas que ajusta sus estadísticas a 90 minutos de juego.</p>
-              <p class="tech">AWS Lambda · S3 · API-Football</p>
-              <div class="project-links">
-                <button type="button" aria-controls="datos-futbol" hidden>Ver detalles</button>
-              </div>
-            </div>
-            <div class="detail" id="datos-futbol">
-              <p>Al subir un CSV a S3, una función Lambda consulta API-Football, normaliza las estadísticas por tiempo jugado y guarda la comparación en un fichero JSON.</p>
-              <p>Los resultados permanecen en un contenedor privado de S3. Una segunda función genera enlaces temporales para que la web pueda leerlos.</p>
-            </div>
-          </article>
+    <!-- Proyectos -->
+    <section id="proyectos" aria-labelledby="trabajos" aria-roledescription="carrusel">
+      <div class="showcase">
+        <div class="orbit">
+          <h2 id="trabajos">Proyectos</h2>
+          <template id="tarjeta-proyecto">
+            <button class="work" type="button">
+              <span class="work-no"></span>
+              <img alt="" draggable="false" width="400" height="350">
+              <span class="work-info"><span></span></span>
+            </button>
+          </template>
         </div>
-      </section>
+        <aside class="project-index" aria-label="Índice de proyectos">
+          <div class="index-heading">Índice <span class="index-count"></span></div>
+          <ol id="lista-proyectos"></ol>
+        </aside>
+        <a class="to-next" href="#trayectoria">Continuar a Trayectoria <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <span class="orbit-status" role="status"></span>
+      </div>
+    </section>
 
-      <!-- TRAYECTORIA. Experiencia y estudios por orden cronológico inverso. -->
-      <section class="section" id="trayectoria" aria-labelledby="recorrido">
-        <h2 id="recorrido">Trayectoria<span>.</span></h2>
-        <ol class="timeline">
-          <li class="current">
-            <p class="date">2026 – Actualidad</p>
-            <span class="node"><svg class="icon" aria-hidden="true"><use href="#degree"/></svg></span>
-            <div class="milestone">
-              <p class="kind">Formación · En curso</p>
+    <!-- Trayectoria en orden cronológico inverso. -->
+    <section class="career" id="trayectoria" aria-labelledby="recorrido">
+      <h2 id="recorrido">Trayectoria</h2>
+      <ol class="timeline">
+        <li class="experience current">
+          <span class="node" role="img" aria-label="Experiencia"><svg class="icon" aria-hidden="true"><use href="#job"/></svg></span>
+          <div class="milestone">
+            <img src="assets/img/trayectoria/nter.png" width="185" height="57" alt="Nter">
+            <div class="details">
+              <h3>Prácticas – Área Data</h3>
+              <p>Databricks · Python · SQL · Spark</p>
+              <p class="date"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>2027</p>
+            </div>
+          </div>
+        </li>
+        <li class="education current">
+          <span class="node" role="img" aria-label="Formación"><svg class="icon" aria-hidden="true"><use href="#degree"/></svg></span>
+          <div class="milestone">
+            <img src="assets/img/trayectoria/universidad-europea.png" width="229" height="74" alt="Universidad Europea">
+            <div class="details">
               <h3>Máster en Big Data</h3>
-              <p>Universidad Europea de Madrid</p>
+              <p>Ingeniería de datos · IA · Arquitecturas Cloud</p>
+              <p class="date"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Oct 2026 – Dic 2027</p>
             </div>
-          </li>
-          <li>
-            <p class="date">Mar – Jul 2026</p>
-            <span class="node"><svg class="icon" aria-hidden="true"><use href="#job"/></svg></span>
-            <div class="milestone">
-              <p class="kind">Prácticas · SEIDOR</p>
-              <h3>Consultor junior de integraciones SAP</h3>
-              <p>Desarrollé flujos de integración en SAP CPI y validé con SQL que los datos se conservaran al pasar de un sistema a otro.</p>
+          </div>
+        </li>
+        <li class="experience">
+          <span class="node" role="img" aria-label="Experiencia"><svg class="icon" aria-hidden="true"><use href="#job"/></svg></span>
+          <div class="milestone">
+            <img src="assets/img/trayectoria/seidor.png" width="221" height="70" alt="SEIDOR">
+            <div class="details">
+              <h3>Prácticas – Integraciones SAP</h3>
+              <p>SuccessFactors · CPI · ABAP · OData · IAM</p>
+              <p class="date"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Mar 2026 – Jul 2026</p>
             </div>
-          </li>
-          <li>
-            <p class="date">2022 – 2026</p>
-            <span class="node"><svg class="icon" aria-hidden="true"><use href="#degree"/></svg></span>
-            <div class="milestone">
-              <p class="kind">Formación</p>
+          </div>
+        </li>
+        <li class="education">
+          <span class="node" role="img" aria-label="Formación"><svg class="icon" aria-hidden="true"><use href="#degree"/></svg></span>
+          <div class="milestone">
+            <img src="assets/img/trayectoria/uax.png" width="265" height="59" alt="Universidad Alfonso X el Sabio">
+            <div class="details">
               <h3>Grado en Ingeniería Informática</h3>
-              <p>Universidad Alfonso X el Sabio</p>
-              <a class="text-link" href="#datos-musica">TFG de IA aplicada a la música · 9,5/10 <svg class="icon small" aria-hidden="true"><use href="#up"/></svg></a>
+              <p>Sistemas distribuidos · SO avanzados · Gestión de SI</p>
+              <p class="date"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>2022 – 2026</p>
             </div>
-          </li>
-          <li>
-            <p class="date">2021 – 2022</p>
-            <span class="node"><svg class="icon" aria-hidden="true"><use href="#job"/></svg></span>
-            <div class="milestone">
-              <p class="kind">Experiencia</p>
-              <h3>Técnico superior en Radiodiagnóstico</h3>
-              <p>Hospital Universitario Severo Ochoa</p>
+          </div>
+        </li>
+        <li class="education">
+          <span class="node" role="img" aria-label="Formación"><svg class="icon" aria-hidden="true"><use href="#degree"/></svg></span>
+          <div class="milestone">
+            <img src="assets/img/trayectoria/itep.png" width="252" height="75" alt="Instituto Técnico de Estudios Profesionales">
+            <div class="details">
+              <h3>Grado Superior en Imagen para Diagnóstico</h3>
+              <p>Técnicas de imagen · Equipos de diagnóstico</p>
+              <p class="date"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>2017 – 2019</p>
             </div>
-          </li>
-          <li>
-            <p class="date">2019 – 2021</p>
-            <span class="node"><svg class="icon" aria-hidden="true"><use href="#degree"/></svg></span>
-            <div class="milestone">
-              <p class="kind">Formación</p>
-              <h3>Imagen para el Diagnóstico y Medicina Nuclear</h3>
-              <p>Grado superior · ITEP</p>
-            </div>
-          </li>
-        </ol>
-      </section>
+          </div>
+        </li>
+      </ol>
+    </section>
 
+    <div class="wrap">
       <!-- TECNOLOGÍAS Y CERTIFICACIONES -->
       <section class="section" id="tecnologias" aria-labelledby="herramientas">
         <h2 id="herramientas">Tecnologías<span>.</span></h2>
@@ -243,15 +214,143 @@
     <a class="text-link" href="#inicio">Volver arriba <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
   </footer>
 
+  <dialog id="detalle-proyecto" aria-labelledby="titulo-taxi">
+    <div class="case-bar">
+      <span class="monogram">
+        <span>JDM</span>
+        <span class="credentials"><span>Ingeniero Informático</span> <span>Máster Big Data</span></span>
+      </span>
+      <button type="button" data-close-project autofocus><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg> Volver a proyectos</button>
+    </div>
+    <div id="datos-taxi" hidden>
+      <div class="case-intro">
+        <div>
+          <p class="eyebrow">01 / Data Engineering · AWS</p>
+          <h2 id="titulo-taxi">Data Lake<br>NYC Taxi</h2>
+          <p>Automaticé la carga de los viajes de taxis amarillos y verdes de Nueva York de 2022 a 2024 y probé cómo recuperar los datos ante una pérdida.</p>
+          <p class="tools">Amazon EC2 · Amazon S3 · AWS CLI</p>
+        </div>
+        <img src="assets/img/proyectos/taxi.svg" alt="" width="400" height="350">
+        <button type="button" class="explore">Explorar arquitectura <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="case-shell">
+        <aside class="diagram">
+          <div class="diagram-head">Arquitectura / NYC Taxi <span id="diagram-phase"></span></div>
+          <svg viewBox="0 0 650 470" role="img" aria-label="Arquitectura de ingesta de archivos Parquet mediante EC2, almacenamiento en S3 y copia a otra región"><defs><linearGradient id="cap" x2="1" y2="1"><stop stop-color="#414145"/><stop offset="1" stop-color="#171719"/></linearGradient><linearGradient id="left" x2="0" y2="1"><stop stop-color="#222225"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient><linearGradient id="right" x2="1" y2="1"><stop stop-color="#303033"/><stop offset="1" stop-color="#101012"/></linearGradient><radialGradient id="shadow"><stop stop-color="#aaa" stop-opacity=".16"/><stop offset="1" stop-color="#aaa" stop-opacity="0"/></radialGradient></defs>
+<g class="region" data-region="main"><path d="M159 82h292l48 27v169H159Z" stroke="#343436" fill="none" stroke-dasharray="3 6"/>
+            <text x="169" y="72" fill="#8b8b8b" font-size="10" letter-spacing="1.5">REGIÓN PRINCIPAL · US-EAST-1</text></g>
+            <g class="region" data-region="backup"><path d="M420 284h193v166H420Z" stroke="#343436" fill="none" stroke-dasharray="3 6"/>
+            <text x="430" y="275" fill="#8b8b8b" font-size="10" letter-spacing="1.5">REGIÓN DE RESPALDO</text></g>
+            <path class="link" data-link="ingest" d="M117 197H185"/><path class="link" data-link="store" d="M270 197H343"/><path class="link" data-link="replica" d="M427 197H492Q510 197 510 215V300"/>
+<g class="service" data-node="source" transform="translate(76 161)"><ellipse cx="0" cy="65" rx="61" ry="25" fill="url(#shadow)"/><path d="M-51 49L0 22L51 49L0 77Z" fill="#161618" stroke="#29292d"/><path d="M-39 -8L0 -29L39 -8L0 13Z" fill="url(#cap)" class="edge" stroke="#777"/><path d="M-39 -8L0 13V54L-39 33Z" fill="url(#left)" class="edge" stroke="#535357"/><path d="M0 13L39 -8V33L0 54Z" fill="url(#right)" class="edge" stroke="#535357"/>
+            <g stroke="#c2c2c5" stroke-width="1.2" fill="none" transform="translate(0 5)"><path d="M-23 -5h19l7 7v18h-26zM-18 2h13M-18 9h15M-18 15h15"/></g>
+            <text class="label" x="0" y="94" text-anchor="middle">NYC TLC</text>
+            <text class="sub" x="0" y="110" text-anchor="middle">Parquet</text></g>
+            <g class="service" data-node="compute" transform="translate(229 161)"><ellipse cx="0" cy="65" rx="61" ry="25" fill="url(#shadow)"/><path d="M-51 49L0 22L51 49L0 77Z" fill="#161618" stroke="#29292d"/><path d="M-39 -8L0 -29L39 -8L0 13Z" fill="url(#cap)" class="edge" stroke="#777"/><path d="M-39 -8L0 13V54L-39 33Z" fill="url(#left)" class="edge" stroke="#535357"/><path d="M0 13L39 -8V33L0 54Z" fill="url(#right)" class="edge" stroke="#535357"/>
+            <g stroke="#c2c2c5" stroke-width="1.2" fill="none" transform="translate(0 5)"><rect x="-28" y="-6" width="26" height="24" rx="2"/><path d="M-23 0h16M-23 6h16M-23 12h16"/></g>
+            <text class="label" x="0" y="94" text-anchor="middle">Amazon EC2</text>
+            <text class="sub" x="0" y="110" text-anchor="middle">Ingesta CLI</text></g>
+            <g class="service" data-node="primary" transform="translate(386 161)"><ellipse cx="0" cy="65" rx="61" ry="25" fill="url(#shadow)"/><path d="M-51 49L0 22L51 49L0 77Z" fill="#161618" stroke="#29292d"/><path d="M-39 -8L0 -29L39 -8L0 13Z" fill="url(#cap)" class="edge" stroke="#777"/><path d="M-39 -8L0 13V54L-39 33Z" fill="url(#left)" class="edge" stroke="#535357"/><path d="M0 13L39 -8V33L0 54Z" fill="url(#right)" class="edge" stroke="#535357"/>
+            <g stroke="#c2c2c5" stroke-width="1.2" fill="none" transform="translate(0 5)"><path d="M-28 0q13-9 26 0l-4 18q-9 7-18 0zM-28 0q13 9 26 0"/></g>
+            <text class="label" x="0" y="94" text-anchor="middle">Amazon S3</text>
+            <text class="sub" x="0" y="110" text-anchor="middle">us-east-1</text></g>
+            <g class="service" data-node="backup" transform="translate(510 334)"><ellipse cx="0" cy="65" rx="61" ry="25" fill="url(#shadow)"/><path d="M-51 49L0 22L51 49L0 77Z" fill="#161618" stroke="#29292d"/><path d="M-39 -8L0 -29L39 -8L0 13Z" fill="url(#cap)" class="edge" stroke="#777"/><path d="M-39 -8L0 13V54L-39 33Z" fill="url(#left)" class="edge" stroke="#535357"/><path d="M0 13L39 -8V33L0 54Z" fill="url(#right)" class="edge" stroke="#535357"/>
+            <g stroke="#c2c2c5" stroke-width="1.2" fill="none" transform="translate(0 5)"><path d="M-28 0q13-9 26 0l-4 18q-9 7-18 0zM-28 0q13 9 26 0"/></g>
+            <text class="label" x="0" y="94" text-anchor="middle">Amazon S3</text>
+            <text class="sub" x="0" y="110" text-anchor="middle">us-west-2</text></g>
+          </svg>
+          <div class="diagram-note">Flujo activo <span id="diagram-note"></span></div>
+        </aside>
+        <div class="chapters">
+          <article data-note="NYC TLC → EC2">
+            <p class="eyebrow">02 / Ingesta</p>
+            <h3>De la fuente al Data Lake</h3>
+            <p>Desde una instancia EC2 ejecuté los scripts que descargan los ficheros Parquet de la Comisión de Taxis de Nueva York (NYC TLC) y los cargan en S3.</p>
+            <p>Conservé el formato original y organicé los viajes por tipo de taxi, año y mes para poder recuperar un periodo concreto.</p>
+            <p class="tools">EC2 · AWS CLI · Parquet</p>
+          </article>
+          <article data-note="EC2 → S3 principal">
+            <p class="eyebrow">03 / Almacenamiento</p>
+            <h3>Proteger el histórico</h3>
+            <p>En el bucket principal de Amazon S3 activé el versionado. Si un fichero se sobrescribe por error, la versión anterior sigue disponible.</p>
+            <p>Configuré el cifrado en reposo y las reglas de ciclo de vida de los objetos.</p>
+            <p class="tools">Amazon S3 · Versionado · SSE-S3</p>
+          </article>
+          <article data-note="Copia a us-west-2">
+            <p class="eyebrow">04 / Recuperación</p>
+            <h3>Una segunda región</h3>
+            <p>Después de la ingesta, sincronicé los archivos con un segundo bucket en la región us-west-2 mediante AWS CLI.</p>
+            <p>Esta copia permite restaurar una partición completa cuando faltan datos en la región principal.</p>
+            <p class="tools">S3 sync · us-east-1 ↔ us-west-2</p>
+          </article>
+          <article data-note="Flujo completo">
+            <p class="eyebrow">05 / Sistema completo</p>
+            <h3>Dos pruebas de recuperación</h3>
+            <p>Para un fichero sobrescrito, restauré una versión anterior desde el propio bucket.</p>
+            <p>Después simulé la pérdida de un año de viajes de taxis amarillos y medí el tiempo de restauración desde la copia de la otra región.</p>
+            <button type="button" class="case-return" data-close-project>Volver a proyectos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </article>
+        </div>
+      </div>
+      <div class="phase-nav" role="group" aria-label="Fases del proyecto">
+        <button type="button"><span>01 · Resumen</span></button>
+        <button type="button"><span>02 · Ingesta</span></button>
+        <button type="button"><span>03 · Almacenamiento</span></button>
+        <button type="button"><span>04 · Recuperación</span></button>
+        <button type="button"><span>05 · Sistema completo</span></button>
+      </div>
+    </div>
+    <div id="datos-musica" class="case-intro summary" hidden>
+      <div>
+        <p class="eyebrow">02 / Deep Learning</p>
+        <h2 id="titulo-musica">Music Intelligence</h2>
+        <p>Clasificación por género y búsqueda de canciones similares entre 13.010 temas.</p>
+        <p>Para mi TFG entrené EfficientNet-B2 con espectrogramas de audio. Separé los artistas entre entrenamiento, validación y prueba para evaluar el modelo con intérpretes que no había visto.</p>
+        <p>El modelo acertó el género en el <strong>83 %</strong> de los casos de prueba entre siete géneros. Después compara la representación de cada canción y recomienda las tres más parecidas dentro del género predicho.</p>
+        <p class="outcome">Trabajo de fin de grado · 9,5/10</p>
+        <p class="tools">Python · PyTorch · Librosa</p>
+        <div class="project-links">
+            <a href="https://github.com/jmartter/JupyterProject" target="_blank" rel="noopener noreferrer" aria-label="Código de recomendación musical en GitHub">GitHub<svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://huggingface.co/spaces/Jmartter/music-genre-classifier-recommendation" target="_blank" rel="noopener noreferrer" aria-label="Probar la demo de recomendación musical en Hugging Face">Demo<svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <img src="assets/img/proyectos/musica.svg" alt="" width="400" height="350">
+    </div>
+    <div id="datos-ciudad" class="case-intro summary" hidden>
+      <div>
+        <p class="eyebrow">03 / Sistemas distribuidos</p>
+        <h2 id="titulo-ciudad">Ciudad Wakanda</h2>
+        <p>Ocho microservicios simulan una ciudad y muestran cómo cambian sus datos en tiempo real.</p>
+        <p>Los servicios cargan ficheros CSV en MySQL y procesan registros en paralelo. RabbitMQ distribuye los eventos y la interfaz recibe las actualizaciones mediante SSE.</p>
+        <p>Docker Compose permite levantar el conjunto de servicios. Prometheus recoge las métricas y Grafana las muestra para seguir el comportamiento del sistema.</p>
+        <p class="tools">Java · Spring Boot · RabbitMQ</p>
+      </div>
+      <img src="assets/img/proyectos/ciudad.svg" alt="" width="400" height="350">
+    </div>
+    <div id="datos-futbol" class="case-intro summary" hidden>
+      <div>
+        <p class="eyebrow">04 / Arquitectura Cloud</p>
+        <h2 id="titulo-futbol">Football Intelligence</h2>
+        <p>Comparador de futbolistas que ajusta sus estadísticas a 90 minutos de juego.</p>
+        <p>Al subir un CSV a S3, una función Lambda consulta API-Football, normaliza las estadísticas por tiempo jugado y guarda la comparación en un fichero JSON.</p>
+        <p>Los resultados permanecen en un contenedor privado de S3. Una segunda función genera enlaces temporales para que la web pueda leerlos.</p>
+        <p class="tools">AWS Lambda · S3 · API-Football</p>
+      </div>
+      <img src="assets/img/proyectos/futbol.svg" alt="" width="400" height="350">
+    </div>
+  </dialog>
+
   <!-- Iconos integrados para que también funcionen al abrir el archivo sin servidor. -->
   <svg aria-hidden="true" focusable="false" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="job" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
-    <symbol id="degree" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="job" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="degree" viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5-10-5Zm4 2v5c3 2 9 2 12 0v-5m4-2v7"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
     <symbol id="code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
     <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
     <symbol id="cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
